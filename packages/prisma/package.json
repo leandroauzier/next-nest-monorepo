@@ -1,0 +1,22 @@
+{
+  "name": "@next-nest-monorepo/prisma",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./client.ts",
+  "types": "./client.ts",
+  "exports": {
+    ".": {
+      "import": "./client.ts",
+      "require": "./client.ts"
+    }
+  },
+  "scripts": {
+    "generate": "pnpm prisma generate",
+    "migrate": "pnpm prisma migrate dev",
+    "studio": "pnpm prisma studio"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.2",
+    "prisma": "^6.16.2"
+  }
+}
