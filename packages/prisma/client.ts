@@ -11,4 +11,6 @@ export const prisma =
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
 
-export default prisma;
+export * from "./generated/client";
+export { Prisma } from "./generated/client";
+

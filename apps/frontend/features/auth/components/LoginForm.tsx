@@ -1,8 +1,8 @@
 "use client";
 
-import Button from "../../../components/ui/Button";
-import { LoginSchema } from "../../../lib/schema/auth";
-import { formatZodErrors } from "../../../lib/schema/zodHelpers/zodErrorFormatter";
+import Button from "@frontend/components/ui/Button";
+import { LoginSchema } from "@frontend/lib/schema/auth";
+import { formatZodErrors } from "@frontend/lib/schema/zodHelpers/zodErrorFormatter";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

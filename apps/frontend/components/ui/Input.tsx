@@ -1,10 +1,8 @@
 "use client";
 
 import React from "react";
-import { maskCPF, maskPhone, maskCEP } from "../
-utils/masks";
-import { normalizeWord } from "../
-utils/normalize";
+import { maskCPF, maskPhone, maskCEP } from "../../utils/masks";
+import { normalizeWord } from "../../utils/normalize";
 
 type InputVariant = "default" | "error" | "success";
 type InputSize = "sm" | "md" | "lg";

@@ -3,16 +3,11 @@
 
 import { useEffect, useState, useTransition } from "react";
 import Swal from "sweetalert2";
-import Button from "../
-components/ui/Button";
-import { createUserAction, updateUserAction } from "../
-app/actions/user";
-import Input from "../
-components/ui/Input";
-import Select from "../
-components/ui/Select";
-import { normalizeWord } from "../
-utils/normalize";
+import Button from "@frontend/components/ui/Button";
+import { createUserAction, updateUserAction } from "@frontend/app/actions/user";
+import Input from "@frontend/components/ui/Input";
+import Select from "@frontend/components/ui/Select";
+import { normalizeWord } from "@frontend/utils/normalize";
 
 type UserModalProps = {
   isOpen: boolean;

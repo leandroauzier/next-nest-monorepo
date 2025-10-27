@@ -1,7 +1,5 @@
-import { getUsers } from "../
-features/usuarios/services/userService";
-import UserList from "../
-features/usuarios/components/UserList";
+import { getUsers } from "@frontend/features/usuarios/services/userService";
+import UserList from "@frontend/features/usuarios/components/UserList";
 
 export default async function UsersPage() {
   const users = await getUsers();

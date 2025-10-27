@@ -141,7 +141,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\leandro.sobrinho\\Desktop\\tce\\next-nest-monorepo\\packages\\prisma\\generated\\client",
+      "value": "D:\\Projetos\\github\\next-nest-monorepo\\packages\\prisma\\generated\\client",
       "fromEnvVar": null
     },
     "config": {
@@ -155,7 +155,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\leandro.sobrinho\\Desktop\\tce\\next-nest-monorepo\\packages\\prisma\\schema.prisma",
+    "sourceFilePath": "D:\\Projetos\\github\\next-nest-monorepo\\packages\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {

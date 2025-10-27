@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Card from "../../../components/ui/Card";
-import { bgColors } from "../../../utils/tailwindMaps";
+import Card from "@frontend/components/ui/Card";
+import { bgColors } from "@frontend/utils/tailwindMaps";
 
 type DashboardCardProps = {
   title: string;

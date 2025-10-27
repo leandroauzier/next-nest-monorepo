@@ -1,6 +1,6 @@
 "use client";
 
-import Card from "../../../components/ui/Card";
+import Card from "@frontend/components/ui/Card";
 import {
   CartesianGrid,
   Line,

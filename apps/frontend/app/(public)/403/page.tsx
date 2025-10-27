@@ -1,5 +1,4 @@
-import Footer from "../
-components/shared/footer";
+import Footer from "@frontend/components/shared/footer";
 import Link from "next/link";
 
 export default async function AccessDeniedPage() {

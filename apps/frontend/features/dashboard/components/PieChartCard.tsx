@@ -7,7 +7,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import Card from "../../../components/ui/Card";
+import Card from "@frontend/components/ui/Card";
 
 type PieChartCardProps = {
   title: string;

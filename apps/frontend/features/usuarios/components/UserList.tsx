@@ -1,15 +1,12 @@
 "use client";
 
-import Button from "../
-components/ui/Button";
-import { canDelete } from "../
-lib/permissions";
+import Button from "@frontend/components/ui/Button";
+import { canDelete } from "@frontend/lib/permissions";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Swal from "sweetalert2";
-import { softDeleteUserAction, deleteUserAction, restoreDeletedUserAction } from "../
-app/actions/user";
+import { softDeleteUserAction, deleteUserAction, restoreDeletedUserAction } from "@frontend/app/actions/user";
 import { SafeUser } from "../services/userService";
 import UserModal from "./UserModal"; // modal de criação
 

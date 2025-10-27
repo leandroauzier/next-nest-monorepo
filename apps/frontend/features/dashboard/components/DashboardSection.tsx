@@ -5,7 +5,7 @@ import {
   gridCols,
   bgColors,
   BgColorKey
-} from "../../../utils/tailwindMaps";
+} from "@frontend/utils/tailwindMaps";
 
 type DashboardSectionProps = {
   children?: React.ReactNode;

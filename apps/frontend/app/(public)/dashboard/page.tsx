@@ -1,6 +1,6 @@
 // app/(public)/dashboard/page.tsx
 import DashboardClient from "./dashboardClient";
-import { getUserDashboardData } from "../../../features/dashboard/actions/userdashboard";
+import { getUserDashboardData } from "@frontend/features/dashboard/actions/userdashboard";
 
 export default async function DashboardPage() {
   const { total, ativos, inativos } = await getUserDashboardData();

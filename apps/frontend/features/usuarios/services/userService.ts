@@ -1,9 +1,5 @@
-import { canDelete } from "../
-lib/permissions";
-import { prisma } from "@next-nest-monorepo/prisma";
- from "../
-lib/prisma";
-import { Prisma, Perfil } from "@prisma/client";
+import { canDelete } from "@frontend/lib/permissions";
+import { Perfil, Prisma, prisma } from "@next-nest-monorepo/prisma";
 import { hash } from "bcryptjs";
 
 // Tipos derivados do Prisma

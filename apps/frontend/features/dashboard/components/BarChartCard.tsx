@@ -9,8 +9,7 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from "recharts";
-import Card from "../
-components/ui/Card";
+import Card from "@frontend/components/ui/Card";
 
 type BarChartCardProps = {
   title: string;

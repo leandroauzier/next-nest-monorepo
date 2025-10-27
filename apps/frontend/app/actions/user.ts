@@ -2,7 +2,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { Perfil } from "@prisma/client";
+import { Perfil } from "@next-nest-monorepo/prisma"
 import {
   registerUser,
   updateUser,

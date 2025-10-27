@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import DashboardSection from "../../../features/dashboard/components/DashboardSection";
-import DashboardCard from "../../../features/dashboard/components/DashboardCard";
-import PieChartCard from "../../../features/dashboard/components/PieChartCard";
-import LineChartCard from "../../../features/dashboard/components/LineChartCard";
-import { parseDate } from "../../../utils/Date/parseDate";
-import { getUserDashboardData } from "../../../features/dashboard/actions/userdashboard";
+import DashboardSection from "@frontend/features/dashboard/components/DashboardSection";
+import DashboardCard from "@frontend/features/dashboard/components/DashboardCard";
+import PieChartCard from "@frontend/features/dashboard/components/PieChartCard";
+import LineChartCard from "@frontend/features/dashboard/components/LineChartCard";
+import { parseDate } from "@frontend/utils/Date/parseDate";
+import { getUserDashboardData } from "@frontend/features/dashboard/actions/userdashboard";
 
 type DashboardClientProps = {
   initialData: {

@@ -1,4 +1,4 @@
-import { getActiveUsers, getInactiveUsers } from "../../../app/actions/user";
+import { getActiveUsers, getInactiveUsers } from "@frontend/app/actions/user";
 
 export async function getUserDashboardData() {
   const usuariosAtivos = await getActiveUsers();

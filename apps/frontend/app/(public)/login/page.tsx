@@ -1,5 +1,5 @@
 'use client'
-import LoginForm from "../../../features/auth/components/LoginForm";
+import LoginForm from "@frontend/features/auth/components/LoginForm";
 import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
