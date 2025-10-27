@@ -1,4 +1,4 @@
-import { PrismaClient, Perfil } from "@prisma/client";
+import { PrismaClient, Perfil } from './generated/client';
 import { hash } from "bcryptjs";
 
 async function main() {

@@ -13,9 +13,15 @@
     "build:backend": "pnpm --filter backend build",
     "generate:prisma": "pnpm --filter @next-nest-monorepo/prisma generate",
     "migrate:prisma": "pnpm --filter @next-nest-monorepo/prisma migrate",
-    "studio:prisma": "pnpm --filter @next-nest-monorepo/prisma studio"
+    "studio:prisma": "pnpm --filter @next-nest-monorepo/prisma studio",
+    "push:prisma": "pnpm --filter @next-nest-monorepo/prisma exec prisma db push",
+    "seed:prisma": "pnpm --filter @next-nest-monorepo/prisma exec prisma db seed"
   },
   "devDependencies": {
+    "@types/dotenv": "^8.2.3",
     "@types/node": "^20.19.17"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
   }
 }

@@ -8,6 +8,10 @@
     ".": {
       "import": "./client.ts",
       "require": "./client.ts"
+    },
+    "./generated/client": {
+      "import": "./generated/client/index.js",
+      "require": "./generated/client/index.js"
     }
   },
   "scripts": {
@@ -18,5 +22,14 @@
   "dependencies": {
     "@prisma/client": "^6.16.2",
     "prisma": "^6.16.2"
+  },
+  "prisma": {
+    "seed": "ts-node ./seed.ts"
+  },
+  "devDependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^17.2.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
   }
 }

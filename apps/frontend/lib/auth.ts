@@ -1,4 +1,4 @@
-import { prisma } from "@next-nest-monorepo/prisma";
+import { prisma } from "./prisma.node";
 import { compare } from "bcryptjs";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { NextAuthOptions } from "next-auth";
@@ -25,7 +25,7 @@ export const authOptions: NextAuthOptions = {
         await prisma.usuario.update({
           where: { id: usuario.id },
           data: { ultimoLogin: new Date() },
-        })
+        });
 
         return {
           id: usuario.id,
@@ -43,7 +43,6 @@ export const authOptions: NextAuthOptions = {
         token.email = user.email;
         token.perfil = (user as any).perfil?.toUpperCase() ?? "USUARIO";
       }
-      if (!token.perfil) token.perfil = "USUARIO"; // garante perfil
       return token;
     },
     async session({ session, token }) {
@@ -55,5 +54,5 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
   },
-  secret: process.env.AUTH_SECRET,
+  secret: process.env.NEXTAUTH_SECRET,
 };

@@ -1,3 +1,4 @@
+//apps\frontend\middleware.ts
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
@@ -11,11 +12,12 @@ const rolePermissions: Record<string, string[]> = {
 export async function middleware(req: NextRequest) {
   const token = await getToken({
     req,
-    secret: process.env.AUTH_SECRET,
+    secret: process.env.NEXTAUTH_SECRET,
   });
 
   const { pathname } = req.nextUrl;
 
+  console.log("🔍 Token no middleware:", token);
   if (!token) {
     const isProtected = Object.values(rolePermissions)
       .flat()
