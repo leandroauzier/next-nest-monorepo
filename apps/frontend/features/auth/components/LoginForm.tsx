@@ -3,10 +3,10 @@
 import Button from "@frontend/components/ui/Button";
 import { LoginSchema } from "@frontend/lib/schema/auth";
 import { formatZodErrors } from "@frontend/lib/schema/zodHelpers/zodErrorFormatter";
-import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Swal from "sweetalert2";
+import { login } from "../services/authService";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -18,54 +18,39 @@ export default function LoginForm() {
 
     const result = LoginSchema.safeParse({ email, password });
     if (!result.success) {
-      const error = formatZodErrors(result.error)
-
+      const error = formatZodErrors(result.error);
       Swal.fire({
         icon: "error",
         title: "Erro de validação",
         html: `
-        <ul style="text-align:left">
-          ${error.properties?.email?.errors.map((msg) => `<li>${msg}</li>`).join("") ?? ""}
-          ${error.properties?.password?.errors.map((msg) => `<li>${msg}</li>`).join("") ?? ""}
-        </ul>
+          <ul style="text-align:left">
+            ${error.properties?.email?.errors.map((msg) => `<li>${msg}</li>`).join("") ?? ""}
+            ${error.properties?.password?.errors.map((msg) => `<li>${msg}</li>`).join("") ?? ""}
+          </ul>
         `,
       });
       return;
     }
 
-    const res = await signIn("credentials", {
-      redirect: false,
-      email,
-      password,
-    });
+    try {
+      await login(email, password);
 
-    if (res?.error) {
-      const swalError = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        timer: 3000,
-        timerProgressBar: true
-      });
-      swalError.fire({
-        toast: true,
-        icon: "error",
-        text: "Email ou senha estão incorretos",
-        showConfirmButton: false,
-      })
-    } else {
-      const swalSuccess = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        timer: 1500,
-        timerProgressBar: true
-      });
-      swalSuccess.fire({
-        toast: true,
+      Swal.fire({
         icon: "success",
         title: "Login realizado com sucesso!",
+        timer: 1500,
         showConfirmButton: false,
-      })
+      });
+
       router.push("/dashboard");
+    } catch (err) {
+      Swal.fire({
+        icon: "error",
+        title: "Erro ao entrar",
+        text: "Email ou senha incorretos",
+        timer: 3000,
+        showConfirmButton: false,
+      });
     }
   }
 
@@ -87,7 +72,7 @@ export default function LoginForm() {
         <input
           type="password"
           value={password}
-          placeholder="Sua Senha"
+          placeholder="Sua senha"
           onChange={(e) => setPassword(e.target.value)}
           className="w-full border px-3 py-2 rounded-md"
         />

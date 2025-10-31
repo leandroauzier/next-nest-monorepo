@@ -1,23 +1,27 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "target": "esnext",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "jsx": "preserve",
     "module": "esnext",
     "moduleResolution": "bundler",
+    "baseUrl": ".",                            // ✅ importante para resolver imports locais
     "allowJs": true,
     "noEmit": true,
     "incremental": true,
+    "esModuleInterop": true,                   // ✅ ajuda com libs JS tipo jsonwebtoken
+    "forceConsistentCasingInFileNames": true,  // ✅ boa prática em monorepo
+    "skipLibCheck": true,                      // ✅ evita erros de tipos duplicados
+    "isolatedModules": true,
     "plugins": [
-      {
-        "name": "next"
-      }
+      { "name": "next" }
     ],
-    "isolatedModules": true
+    "paths": {
+      "@frontend/*": ["./*"],                  // ✅ facilita imports internos
+      "@next-nest-monorepo/prisma/*": ["../../packages/prisma/*"],
+      "@next-nest-monorepo/shared/*": ["../../packages/shared/*"]
+    }
   },
   "include": [
     "next-env.d.ts",
@@ -25,7 +29,5 @@
     "**/*.tsx",
     ".next/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }

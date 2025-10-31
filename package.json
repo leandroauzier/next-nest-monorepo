@@ -19,7 +19,8 @@
   },
   "devDependencies": {
     "@types/dotenv": "^8.2.3",
-    "@types/node": "^20.19.17"
+    "@types/node": "^20.19.17",
+    "rimraf": "^6.1.0"
   },
   "dependencies": {
     "dotenv": "^17.2.3"

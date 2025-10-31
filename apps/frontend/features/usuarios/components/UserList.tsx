@@ -6,9 +6,10 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Swal from "sweetalert2";
-import { softDeleteUserAction, deleteUserAction, restoreDeletedUserAction } from "@frontend/app/actions/user";
+import { deleteUser, softDeleteUser, restoreUser } from "../services/userService";
 import { SafeUser } from "../services/userService";
 import UserModal from "./UserModal"; // modal de criação
+import { restoreDeletedUserAction } from "@frontend/app/actions/user";
 
 export default function UserList({ users }: { users: SafeUser[] }) {
   const router = useRouter();
@@ -52,7 +53,7 @@ export default function UserList({ users }: { users: SafeUser[] }) {
     if (!confirm.isConfirmed) return;
 
     try {
-      const result = await deleteUserAction(currentUserId, userId);
+      const result = await deleteUser(userId);
       Swal.fire({
         icon: "success",
         title: "Usuário Deletado com sucesso",
@@ -99,7 +100,7 @@ export default function UserList({ users }: { users: SafeUser[] }) {
     if (!confirm.isConfirmed) return;
 
     try {
-      await softDeleteUserAction(userId)
+      await softDeleteUser(userId);
       Swal.fire({
         icon: "success",
         title: "Usuário Desabilitado com sucesso",
@@ -145,7 +146,7 @@ export default function UserList({ users }: { users: SafeUser[] }) {
     if (!confirm.isConfirmed) return;
 
     try {
-      await restoreDeletedUserAction(userId)
+      await restoreUser(userId);
       Swal.fire({
         icon: "success",
         title: "Usuário Restaurado com sucesso",
